@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;background:#ECE9E4}canvas{display:block;width:390px}</style><body>
+<script src="relief.js"></script>
+<script src="comps.js"></script>
+<script>
+const name = new URLSearchParams(location.search).get("c") || "bottom"
+const W = 390, H = 844, k = 2
+const R = new ReliefKit.Relief(W * k, H * k, { scale: k })
+const extra = COMPS[name](R, ReliefKit) || {}
+R.grain()
+const cv = document.createElement("canvas"); cv.width = W * k; cv.height = H * k
+cv.getContext("2d").putImageData(R.shade(extra.shade || {}), 0, 0)
+document.body.appendChild(cv)
+window.png = () => cv.toDataURL("image/png")
+window.done = true
+</script>

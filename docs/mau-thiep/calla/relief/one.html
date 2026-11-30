@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:#ECE9E4}canvas{display:block;width:300px}</style><body>
+<script src="relief.js"></script>
+<script>
+const { Relief, calla, leaf, stem, bells, berries } = ReliefKit
+const W = 300, H = 300, k = 2
+const R = new Relief(W * k, H * k, { scale: k })
+stem(R, {x:0,y:0}, "M150 300C150 280 146 262 140 252", 5)
+leaf(R, {x:150,y:300,r:-60}, {len:150,wid:40,bend:20, veins:6})
+calla(R, {x:150,y:250,s:1.55,r:-8})
+R.grain()
+const cv = document.createElement("canvas"); cv.width = W*k; cv.height = H*k; cv.getContext("2d").putImageData(R.shade(),0,0); document.body.appendChild(cv)
+window.done = true
+</script>

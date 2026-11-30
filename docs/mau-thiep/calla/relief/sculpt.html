@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>html,body{margin:0;background:#ECE9E4}canvas{display:block}</style><body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="sculpt.js"></script>
+<script src="scenes.js"></script>
+<script>
+const name = new URLSearchParams(location.search).get("c") || "test"
+const S = Sculpt.makeScene(SCENES[name].opt || {})
+SCENES[name].build(S, Sculpt)
+const out = S.finish(SCENES[name].ao || {})
+out.style.width = "100%"
+document.body.appendChild(out)
+window.png = () => out.toDataURL("image/png")
+window.done = true
+</script>

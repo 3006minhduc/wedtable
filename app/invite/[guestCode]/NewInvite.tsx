@@ -9,13 +9,15 @@ import { StainedIntro, StainedPage } from "./Stained"
 import { SatinIntro, SatinPage } from "./Satin"
 import { VioletIntro, VioletPage } from "./Violet"
 import { GiltIntro, GiltPage } from "./Gilt"
+import { CallaIntro, CallaPage } from "./Calla"
 
-export const NEW_LOOKS = ["gilt", "stained", "satin", "violet"] as const
+export const NEW_LOOKS = ["calla", "gilt", "stained", "satin", "violet"] as const
 const SCENES: Record<string, { Intro: typeof StainedIntro; Page: typeof StainedPage }> = {
   stained: { Intro: StainedIntro, Page: StainedPage },
   satin: { Intro: SatinIntro, Page: SatinPage },
   violet: { Intro: VioletIntro, Page: VioletPage },
   gilt: { Intro: GiltIntro, Page: GiltPage },
+  calla: { Intro: CallaIntro, Page: CallaPage },
 }
 
 export default function NewInvite(props: InviteInput & { look: string; skipIntro?: boolean }) {

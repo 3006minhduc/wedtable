@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:#ECE9E4}canvas{display:block;width:390px}</style>
+<body><script src="relief.js"></script>
+<script>
+const { Relief, calla, leaf, stem, bells, berries, vine } = ReliefKit
+const W = 390, H = 330, k = 2
+const R = new Relief(W * k, H * k, { scale: k })
+// left bouquet like the bottom border
+stem(R, {x:0,y:0}, "M70 330C80 290 95 260 112 238", 4)
+stem(R, {x:0,y:0}, "M150 330C150 300 160 270 182 250", 4)
+leaf(R, {x:40,y:320,r:-50}, {len:120,wid:30,bend:14})
+leaf(R, {x:120,y:330,r:-15}, {len:110,wid:26,bend:-10})
+leaf(R, {x:200,y:330,r:35}, {len:120,wid:28,bend:10})
+bells(R, {x:30,y:250,r:-20}, {n:6,len:80,arc:30})
+berries(R, {x:250,y:300,r:20}, {len:90})
+calla(R, {x:112,y:240,s:1.3,r:-10})
+calla(R, {x:215,y:262,s:1.1,r:20,f:1})
+vine(R, "M260 120C300 80 340 70 380 40", {leaves:8})
+R.grain()
+const img = R.shade()
+const cv = document.createElement("canvas"); cv.width = W*k; cv.height = H*k; cv.getContext("2d").putImageData(img,0,0); document.body.appendChild(cv)
+window.done = true
+</script>

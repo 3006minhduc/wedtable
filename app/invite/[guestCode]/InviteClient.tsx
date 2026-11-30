@@ -29,6 +29,7 @@ import { StainedThumb } from "./Stained"
 import { SatinThumb } from "./Satin"
 import { VioletThumb } from "./Violet"
 import { GiltThumb } from "./Gilt"
+import { CallaThumb } from "./Calla"
 import type { InviteStyle, Palette } from "@/lib/inviteThemes"
 
 const DEFAULT_MESSAGE =
@@ -372,6 +373,7 @@ export function TemplateCover({ id, palette, event, cover, second }: { id: Invit
   if (id === "satin") return <div className={fontVars}><SatinThumb event={event} /></div>
   if (id === "violet") return <div className={fontVars}><VioletThumb event={event} /></div>
   if (id === "gilt") return <div className={fontVars}><GiltThumb event={event} /></div>
+  if (id === "calla") return <div className={fontVars}><CallaThumb event={event} /></div>
   const L = (LOOKS[id] ?? LOOKS.floral)!
   const p = (THEMES[palette] ?? THEMES[TEMPLATES[id].palette] ?? THEMES.classic).p
   const start = eventStart(event.event_date, event.event_time)
